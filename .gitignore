@@ -1,0 +1,53 @@
+# Docker и контейнеры
+.env
+.env.local
+.env.*.local
+*.env
+
+# Docker volumes
+data/
+logs/
+*.log
+
+# Docker Compose
+docker-compose.override.yml
+docker-compose.*.yml
+
+# Исключения для конфигурационных файлов (если хотите хранить)
+!config/rabbitmq.conf
+!config/definitions.json
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS файлы
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Локальные настройки
+docker-compose.local.yml
+secrets/
+
+# Временные файлы
+tmp/
+temp/
+
+# Backup файлы
+*.bak
+*.backup
+
+# Файлы базы данных RabbitMQ (если не монтируются как volume)
+*.rdb
+mnesia/
+
+# Файлы аутентификации
+.rabbitmqadmin.conf

@@ -1,0 +1,22 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq-mac
+    hostname: rabbitmq-mac
+    restart: unless-stopped
+    ports:
+      # AMQP порт для клиентов
+      - "5672:5672"
+      # Веб-интерфейс на кастомном порту
+      - "15762:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=-rabbit disk_free_limit 2147483648
+    volumes:
+      # Конфигурация
+      - ./config/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./config/definitions.json:/etc/rabbitmq/definitions.json:ro
+      # Данные
+      - ./data:/var/lib/rabbitmq
+      - ./logs:/var/log/rabbitmq
